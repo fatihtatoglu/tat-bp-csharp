@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/packages/">
+    <Project Path="packages/Tat.Boilerplate.Validation.DataAnnotations/Tat.Boilerplate.Validation.DataAnnotations.csproj" />
+    <Project Path="packages/Tat.Boilerplate.Validation.FluentValidation/Tat.Boilerplate.Validation.FluentValidation.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Tat.Boilerplate.Common/Tat.Boilerplate.Common.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Tat.Boilerplate.CommonTest/Tat.Boilerplate.CommonTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.Validation.DataAnnotationsTest/Tat.Boilerplate.Validation.DataAnnotationsTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.Validation.FluentValidationTest/Tat.Boilerplate.Validation.FluentValidationTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.Test/Tat.Boilerplate.Test.csproj" />
+  </Folder>
+</Solution>
