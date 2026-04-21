@@ -1,0 +1,81 @@
+name: Bug Report
+description: Report a reproducible defect in a Tat Boilerplate package.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for reproducible defects. If the issue is a design proposal, use the feature request template.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package
+      options:
+        - Tat.Boilerplate.SharedKernel
+        - Tat.Boilerplate.Domain
+        - Tat.Boilerplate.Application
+        - Tat.Boilerplate.Infrastructure
+        - Tat.Boilerplate.AspNetCore
+        - Tat.Boilerplate.Validation.DataAnnotations
+        - Tat.Boilerplate.Validation.FluentValidation
+        - Build, packaging, or repository tooling
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: Current behavior
+      description: What happens now?
+      placeholder: Describe the incorrect behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected behavior
+      description: What should happen instead?
+      placeholder: Describe the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest set of steps or code needed to reproduce the issue.
+      placeholder: |
+        1. Reference package ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include runtime, SDK, OS, and package version.
+      placeholder: |
+        .NET SDK:
+        Runtime:
+        OS:
+        Package version:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues before opening this one.
+          required: true
+        - label: I can reproduce this with the latest available package or master branch.
+          required: true
+        - label: I removed secrets, tokens, and sensitive data from the report.
+          required: true

@@ -6,6 +6,10 @@ The repository is intentionally split into focused NuGet packages. Applications 
 
 Development rules are documented in [DEVELOPMENT.md](DEVELOPMENT.md).
 
+This project is licensed under the [MIT License](LICENSE).
+
+Contribution guidance is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Package Layout
 
 ```text
@@ -199,6 +203,44 @@ Provider-specific implementations should be added as separate packages when they
 - `Tat.Boilerplate.Observability.OpenTelemetry`
 
 This keeps `Application` stable and keeps consumers from pulling dependencies they do not use.
+
+## Versioning And Publishing
+
+NuGet package versions are produced only from Git tags. Project files do not need a hard-coded package version for releases.
+
+Release tag format:
+
+```text
+v1.0.0
+v1.1.0
+v1.1.1
+v2.0.0-alpha.1
+```
+
+When a `v*.*.*` tag is pushed, `.github/workflows/publish-nuget.yml` runs and derives the package version by removing the leading `v`.
+
+Examples:
+
+```text
+v1.2.3 -> 1.2.3
+v1.2.3-alpha.1 -> 1.2.3-alpha.1
+```
+
+The publish workflow:
+
+- restores, formats, builds, and tests the solution
+- runs data leak and vulnerability checks
+- packs all projects under `src/` and `packages/`
+- publishes `.nupkg` files to GitHub Packages
+
+The workflow expects a repository secret named `GH_TOKEN` with permission to publish packages.
+
+Create and push a release tag:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 ## Tests
 

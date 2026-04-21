@@ -1,0 +1,44 @@
+name: Task
+description: Track maintenance, documentation, refactoring, or release work.
+title: "[Task]: "
+labels:
+  - task
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Task type
+      options:
+        - Maintenance
+        - Refactoring
+        - Documentation
+        - Tests
+        - Packaging
+        - Security
+        - Release
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What work needs to be done?
+      placeholder: List the concrete changes.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How do we know this task is complete?
+      placeholder: |
+        - Build passes
+        - Tests added or updated
+        - Documentation updated
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Related issue or PR
+      placeholder: "#123"

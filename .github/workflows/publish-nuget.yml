@@ -1,0 +1,116 @@
+name: Publish NuGet Packages
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-nuget-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish packages from tag
+    runs-on: ubuntu-latest
+
+    env:
+      DOTNET_NOLOGO: true
+      NUGET_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Resolve package version from tag
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tag="${GITHUB_REF_NAME}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
+            echo "Tag must be a SemVer tag with v prefix. Examples: v1.2.3, v1.2.3-alpha.1"
+            exit 1
+          fi
+
+          version="${tag#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Resolved package version: $version"
+
+      - name: Restore
+        run: dotnet restore Tat.Boilerplate.slnx
+
+      - name: Format check
+        run: dotnet format Tat.Boilerplate.slnx --no-restore --verify-no-changes --verbosity minimal
+
+      - name: Build
+        run: >
+          dotnet build Tat.Boilerplate.slnx
+          --configuration Release
+          --no-restore
+          -warnaserror
+          /p:Version=${{ steps.version.outputs.version }}
+          /p:PackageVersion=${{ steps.version.outputs.version }}
+          /p:ContinuousIntegrationBuild=true
+
+      - name: Test
+        run: dotnet test Tat.Boilerplate.slnx --configuration Release --no-build --verbosity minimal
+
+      - name: Data leak scan
+        run: scripts/security/scan-secrets.sh
+
+      - name: Vulnerability check
+        run: scripts/security/check-vulnerabilities.sh
+
+      - name: Pack
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p artifacts/packages
+
+          while IFS= read -r project; do
+            dotnet pack "$project" \
+              --configuration Release \
+              --no-build \
+              --output artifacts/packages \
+              /p:Version=${{ steps.version.outputs.version }} \
+              /p:PackageVersion=${{ steps.version.outputs.version }} \
+              /p:ContinuousIntegrationBuild=true
+          done < <(find src packages -name "*.csproj" -type f | sort)
+
+      - name: Publish to GitHub Packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "GH_TOKEN secret is required to publish NuGet packages."
+            exit 1
+          fi
+
+          shopt -s nullglob
+          packages=(artifacts/packages/*.nupkg)
+          if [ "${#packages[@]}" -eq 0 ]; then
+            echo "No NuGet packages were produced."
+            exit 1
+          fi
+
+          for package in "${packages[@]}"; do
+            dotnet nuget push "$package" \
+              --source "$NUGET_SOURCE" \
+              --api-key "$GH_TOKEN" \
+              --skip-duplicate
+          done

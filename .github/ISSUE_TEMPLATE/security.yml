@@ -1,0 +1,72 @@
+name: Security Issue
+description: Track non-sensitive security hardening or security tooling work.
+title: "[Security]: "
+labels:
+  - security
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for non-sensitive security work such as hardening, dependency review, static analysis, hook improvements, and policy updates.
+
+        Do not include exploit details, secrets, tokens, credentials, or sensitive data. For sensitive vulnerabilities, use GitHub Security Advisories instead:
+        https://github.com/fatihtatoglu/tat-bp-csharp/security/advisories/new
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dependency vulnerability
+        - Secret or data leak prevention
+        - Static code analysis
+        - GitHub Actions
+        - Git hooks
+        - NuGet packaging
+        - Runtime hardening
+        - Documentation or policy
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the security improvement without exposing sensitive details.
+      placeholder: Describe the hardening or security tooling need.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: What risk does this reduce?
+      placeholder: Explain the risk reduction or quality gate improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should be changed?
+      placeholder: Describe the script, workflow, package, or policy change.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How should this be verified?
+      placeholder: |
+        scripts/hooks/pre-push.sh
+        scripts/security/scan-secrets.sh
+        scripts/security/check-vulnerabilities.sh
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: This issue does not include exploit details or sensitive vulnerability information.
+          required: true
+        - label: This issue does not include secrets, tokens, credentials, or sensitive data.
+          required: true
+        - label: I will use GitHub Security Advisories for sensitive vulnerability reports.
+          required: true

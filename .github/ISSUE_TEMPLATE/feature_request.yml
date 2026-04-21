@@ -1,0 +1,65 @@
+name: Feature Request
+description: Propose a new capability, package, abstraction, or adapter.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - SharedKernel
+        - Domain
+        - Application
+        - Infrastructure
+        - AspNetCore
+        - Validation adapters
+        - Future provider package
+        - Build, packaging, or repository tooling
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve?
+      placeholder: Describe the concrete use case.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should be added or changed?
+      placeholder: Describe the proposed API, package, or behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches were considered?
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and package impact
+      description: Mention breaking changes, new dependencies, or package boundary concerns.
+      placeholder: |
+        Breaking change:
+        New dependencies:
+        Affected packages:
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: The proposal keeps Domain framework-independent.
+          required: true
+        - label: Application abstractions do not depend on Infrastructure implementations.
+          required: true
+        - label: Provider-specific dependencies are isolated in provider packages when possible.
+          required: true
