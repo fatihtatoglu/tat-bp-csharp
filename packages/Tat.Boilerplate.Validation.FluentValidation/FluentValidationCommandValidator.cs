@@ -9,8 +9,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-using Tat.Boilerplate.Common.Application.Messaging;
-using Tat.Boilerplate.Common.Validation;
+using Tat.Boilerplate.Application.Messaging;
+using Tat.Boilerplate.SharedKernel.Validation;
 
 public sealed class FluentValidationCommandValidator<TCommand> : ICommandValidator<TCommand>
     where TCommand : Command

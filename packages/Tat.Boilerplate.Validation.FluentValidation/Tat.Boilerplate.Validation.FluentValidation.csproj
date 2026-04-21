@@ -19,6 +19,10 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.24.0.138807">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="StyleCop.Analyzers" Version="1.1.118">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -26,7 +30,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Tat.Boilerplate.Common\Tat.Boilerplate.Common.csproj" />
+    <ProjectReference Include="..\..\src\Tat.Boilerplate.Application\Tat.Boilerplate.Application.csproj" />
+    <ProjectReference Include="..\..\src\Tat.Boilerplate.SharedKernel\Tat.Boilerplate.SharedKernel.csproj" />
   </ItemGroup>
 
   <ItemGroup>

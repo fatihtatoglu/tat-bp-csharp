@@ -2,10 +2,11 @@ namespace Tat.Boilerplate.Validation.DataAnnotations;
 
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-using Tat.Boilerplate.Common.Application.Messaging;
+using Tat.Boilerplate.Application.Messaging;
 
 public sealed class DataAnnotationsCommandValidator<TCommand> : ICommandValidator<TCommand>
     where TCommand : Command
@@ -24,14 +25,10 @@ public sealed class DataAnnotationsCommandValidator<TCommand> : ICommandValidato
 
         Validator.TryValidateObject(command, context, validationResults, validateAllProperties: true);
 
-        List<string> errors = new List<string>();
-        foreach (var validationResult in validationResults)
-        {
-            if (!string.IsNullOrWhiteSpace(validationResult.ErrorMessage))
-            {
-                errors.Add(validationResult.ErrorMessage);
-            }
-        }
+        var errors = validationResults
+            .Where(validationResult => !string.IsNullOrWhiteSpace(validationResult.ErrorMessage))
+            .Select(validationResult => validationResult.ErrorMessage)
+            .ToArray();
 
         return Task.FromResult<IReadOnlyCollection<string>>(errors);
     }

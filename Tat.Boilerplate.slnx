@@ -4,10 +4,17 @@
     <Project Path="packages/Tat.Boilerplate.Validation.FluentValidation/Tat.Boilerplate.Validation.FluentValidation.csproj" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Tat.Boilerplate.Common/Tat.Boilerplate.Common.csproj" />
+    <Project Path="src/Tat.Boilerplate.Application/Tat.Boilerplate.Application.csproj" />
+    <Project Path="src/Tat.Boilerplate.AspNetCore/Tat.Boilerplate.AspNetCore.csproj" />
+    <Project Path="src/Tat.Boilerplate.Domain/Tat.Boilerplate.Domain.csproj" />
+    <Project Path="src/Tat.Boilerplate.Infrastructure/Tat.Boilerplate.Infrastructure.csproj" />
+    <Project Path="src/Tat.Boilerplate.SharedKernel/Tat.Boilerplate.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="test/Tat.Boilerplate.CommonTest/Tat.Boilerplate.CommonTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.ApplicationTest/Tat.Boilerplate.ApplicationTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.DomainTest/Tat.Boilerplate.DomainTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.InfrastructureTest/Tat.Boilerplate.InfrastructureTest.csproj" />
+    <Project Path="test/Tat.Boilerplate.SharedKernelTest/Tat.Boilerplate.SharedKernelTest.csproj" />
     <Project Path="test/Tat.Boilerplate.Validation.DataAnnotationsTest/Tat.Boilerplate.Validation.DataAnnotationsTest.csproj" />
     <Project Path="test/Tat.Boilerplate.Validation.FluentValidationTest/Tat.Boilerplate.Validation.FluentValidationTest.csproj" />
     <Project Path="test/Tat.Boilerplate.Test/Tat.Boilerplate.Test.csproj" />

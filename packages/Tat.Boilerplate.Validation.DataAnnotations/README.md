@@ -4,7 +4,7 @@
 
 ## What It Does
 
-- Validates `Tat.Boilerplate.Common.Application.Messaging.Command` instances with standard .NET data annotation attributes.
+- Validates `Tat.Boilerplate.Application.Messaging.Command` instances with standard .NET data annotation attributes.
 - Returns validation messages as `IReadOnlyCollection<string>`.
 - Returns `"Command cannot be null."` when the command instance is missing.
 - Honors the supplied `CancellationToken`.
@@ -20,7 +20,7 @@
 ```csharp
 using System.ComponentModel.DataAnnotations;
 
-using Tat.Boilerplate.Common.Application.Messaging;
+using Tat.Boilerplate.Application.Messaging;
 using Tat.Boilerplate.Validation.DataAnnotations;
 
 public sealed class CreateOrderCommand : Command
@@ -44,4 +44,4 @@ var errors = await validator.ValidateAsync(
 
 - Validation is performed with `Validator.TryValidateObject(..., validateAllProperties: true)`.
 - Only non-empty validation messages are returned.
-- This package depends on `Tat.Boilerplate.Common`.
+- This package depends on `Tat.Boilerplate.Application`.

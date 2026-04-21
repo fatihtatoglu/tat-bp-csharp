@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
-using Tat.Boilerplate.Common.Application.Messaging;
+using Tat.Boilerplate.Application.Messaging;
 using Tat.Boilerplate.Test;
 using Tat.Boilerplate.Validation.DataAnnotations;
 

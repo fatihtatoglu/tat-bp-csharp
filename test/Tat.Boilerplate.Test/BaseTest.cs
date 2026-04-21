@@ -29,8 +29,15 @@ public abstract class BaseTest : IDisposable
 
     public void Dispose()
     {
-        this.tokenSource.Dispose();
+        this.Dispose(disposing: true);
+        GC.SuppressFinalize(this);
+    }
 
-        GC.SuppressFinalize(this.tokenSource);
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            this.tokenSource.Dispose();
+        }
     }
 }

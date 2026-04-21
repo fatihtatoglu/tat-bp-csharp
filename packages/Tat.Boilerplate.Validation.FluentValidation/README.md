@@ -4,7 +4,7 @@
 
 ## What It Does
 
-- Wraps an `IValidator<TCommand>` as `Tat.Boilerplate.Common.Application.Messaging.ICommandValidator<TCommand>`.
+- Wraps an `IValidator<TCommand>` as `Tat.Boilerplate.Application.Messaging.ICommandValidator<TCommand>`.
 - Validates `Command` types asynchronously through FluentValidation.
 - Returns distinct, non-empty validation messages.
 - Returns `"Command cannot be null."` when the command instance is missing.
@@ -21,7 +21,7 @@
 ```csharp
 using FluentValidation;
 
-using Tat.Boilerplate.Common.Application.Messaging;
+using Tat.Boilerplate.Application.Messaging;
 using Tat.Boilerplate.Validation.FluentValidation;
 
 public sealed class CreateOrderCommand : Command
@@ -52,4 +52,4 @@ var errors = await validator.ValidateAsync(
 
 - Duplicate FluentValidation messages are collapsed with `Distinct()`.
 - The validator instance passed to the constructor is required.
-- This package depends on both `FluentValidation` and `Tat.Boilerplate.Common`.
+- This package depends on `FluentValidation`, `Tat.Boilerplate.Application`, and `Tat.Boilerplate.SharedKernel`.
