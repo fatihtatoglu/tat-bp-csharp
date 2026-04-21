@@ -232,8 +232,11 @@ The publish workflow:
 - runs data leak and vulnerability checks
 - packs all projects under `src/` and `packages/`
 - publishes `.nupkg` files to GitHub Packages
+- writes repository metadata into each package with the publishing repository URL, tag, and commit SHA
 
 The workflow expects a repository secret named `GH_TOKEN` with permission to publish packages.
+
+Package metadata is centralized in `Directory.Build.props`. GitHub Packages visibility and repository package linking should be configured from the package settings after the first publish. The workflow keeps the package repository URL aligned with the GitHub repository, but it does not change package visibility.
 
 Create and push a release tag:
 

@@ -21,6 +21,7 @@ jobs:
     env:
       DOTNET_NOLOGO: true
       NUGET_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+      PACKAGE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
 
     steps:
       - name: Checkout
@@ -61,6 +62,10 @@ jobs:
           -warnaserror
           /p:Version=${{ steps.version.outputs.version }}
           /p:PackageVersion=${{ steps.version.outputs.version }}
+          /p:PackageProjectUrl=${{ env.PACKAGE_REPOSITORY_URL }}
+          /p:RepositoryUrl=${{ env.PACKAGE_REPOSITORY_URL }}
+          /p:RepositoryBranch=${{ github.ref_name }}
+          /p:RepositoryCommit=${{ github.sha }}
           /p:ContinuousIntegrationBuild=true
 
       - name: Test
@@ -86,6 +91,10 @@ jobs:
               --output artifacts/packages \
               /p:Version=${{ steps.version.outputs.version }} \
               /p:PackageVersion=${{ steps.version.outputs.version }} \
+              /p:PackageProjectUrl=${{ env.PACKAGE_REPOSITORY_URL }} \
+              /p:RepositoryUrl=${{ env.PACKAGE_REPOSITORY_URL }} \
+              /p:RepositoryBranch=${{ github.ref_name }} \
+              /p:RepositoryCommit=${{ github.sha }} \
               /p:ContinuousIntegrationBuild=true
           done < <(find src packages -name "*.csproj" -type f | sort)
 
